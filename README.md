@@ -2,8 +2,6 @@
 
 Given a photo of a physical assembly and its CAD model, this project checks which CAD parts are present in the photo and which are missing (Problem Statement 1). It also proposes an architecture for checking whether present parts are in the correct position and have the correct dimensions (Problem Statement 2).
 
-The full write-up, with every output and the architecture diagrams, is in **[Submission.pdf](Submission.pdf)**.
-
 ## Folder contents
 
 | Path | What it is |
@@ -11,8 +9,7 @@ The full write-up, with every output and the architecture diagrams, is in **[Sub
 | `inspect_parts.py` | The presence checker (Problem Statement 1) |
 | `test_inspect.py` | Checks the detector against the expected result for all 5 test images |
 | `results/` | One report image (`*_report.png`) and one JSON file per test image |
-| `Submission.pdf` | Final submission document: Part 1 results, Part 2 architecture (12 pages, under 1 MB) |
-| `docs/` | HTML source of `Submission.pdf` and the images it uses |
+| `docs/` | HTML write-up of the results and the Problem Statement 2 architecture, with the images it uses |
 | `data/` | The provided dataset. Not included in this repo; download it from the link below |
 
 ## Data
@@ -111,7 +108,7 @@ Visible parts per test case:
 
 ## Problem Statement 2: position and dimensions
 
-The architecture is described in full, with diagrams, in pages 7–12 of [Submission.pdf](Submission.pdf). In short:
+The proposed pipeline has seven steps:
 
 1. **Calibrate the camera**, so pixel measurements can be turned into millimetres.
 2. **Estimate the assembly's 6-DoF pose** (its position and rotation), using only the large, stiff structure such as the box walls and edges.
