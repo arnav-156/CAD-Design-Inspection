@@ -1,0 +1,250 @@
+[
+  {
+    "id": 1,
+    "name": "Side cover 2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 2,
+    "name": "Side cover-1",
+    "status": "present",
+    "score": 0.803,
+    "offset": [
+      4,
+      8
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Large_washer-2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 4,
+    "name": "Large_washer-3",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 5,
+    "name": "Large_washer-4",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 6,
+    "name": "Large_washer-5",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 7,
+    "name": "Large_washer-1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 8,
+    "name": "Small_Washer_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 9,
+    "name": "Small_Washer_1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 10,
+    "name": "Nuts_M10_5",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 11,
+    "name": "Nuts_M10_4",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 12,
+    "name": "Nuts_M10_3",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 13,
+    "name": "Nuts_M10_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 14,
+    "name": "Nuts_M10_1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 15,
+    "name": "Bolts_M10_5",
+    "status": "present",
+    "score": 0.753,
+    "offset": [
+      8,
+      2
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Bolts_M10_4",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 17,
+    "name": "Bolts_M10_3",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 18,
+    "name": "Bolts_M10_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 19,
+    "name": "Bolts_M10_1",
+    "status": "present",
+    "score": 0.806,
+    "offset": [
+      -4,
+      2
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Nuts_M8_6",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 21,
+    "name": "Nuts_M8_5",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 22,
+    "name": "Nuts_M8_4",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 23,
+    "name": "Nuts_M8_3",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 24,
+    "name": "Nuts_M8_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 25,
+    "name": "Nuts_M8_1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 26,
+    "name": "Bolts_M8_6",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 27,
+    "name": "Bolts_M8_5",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 28,
+    "name": "Bolts_M8_4",
+    "status": "present",
+    "score": 0.815,
+    "offset": [
+      -2,
+      2
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Bolts_M8_3",
+    "status": "present",
+    "score": 0.809,
+    "offset": [
+      -6,
+      8
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Bolts_M8_2",
+    "status": "absent",
+    "score": 0.51,
+    "offset": [
+      8,
+      -2
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Bolts_M8_1",
+    "status": "absent",
+    "score": 0.441,
+    "offset": [
+      8,
+      2
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Box",
+    "status": "present",
+    "score": 1.0,
+    "offset": [
+      0,
+      0
+    ]
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "id": 1,
+    "name": "side_cover",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 2,
+    "name": "box",
+    "status": "present",
+    "score": 1.0,
+    "offset": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": 3,
+    "name": "slanted_plate",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 4,
+    "name": "small_washer_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 5,
+    "name": "small_washer_1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 6,
+    "name": "large_washer_5",
+    "status": "present",
+    "score": 0.797,
+    "offset": [
+      -8,
+      8
+    ]
+  },
+  {
+    "id": 7,
+    "name": "large_washer_4",
+    "status": "present",
+    "score": 0.752,
+    "offset": [
+      -8,
+      6
+    ]
+  },
+  {
+    "id": 8,
+    "name": "large_washer_3",
+    "status": "present",
+    "score": 0.793,
+    "offset": [
+      2,
+      6
+    ]
+  },
+  {
+    "id": 9,
+    "name": "large_washer_2",
+    "status": "present",
+    "score": 0.839,
+    "offset": [
+      -4,
+      8
+    ]
+  },
+  {
+    "id": 10,
+    "name": "large_washer_1",
+    "status": "present",
+    "score": 0.833,
+    "offset": [
+      8,
+      0
+    ]
+  },
+  {
+    "id": 11,
+    "name": "M10_nuts_5",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 12,
+    "name": "M10_nuts_4",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 13,
+    "name": "M10_nuts_3",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 14,
+    "name": "M10_nuts_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 15,
+    "name": "M10_nuts_1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 16,
+    "name": "M8_nuts_3",
+    "status": "present",
+    "score": 0.732,
+    "offset": [
+      8,
+      -2
+    ]
+  },
+  {
+    "id": 17,
+    "name": "M8_nuts_6",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 18,
+    "name": "M8_nuts_5",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 19,
+    "name": "M8_nuts_4",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 20,
+    "name": "M8_nuts_1",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 21,
+    "name": "M8_nuts_2",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 22,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+    "status": "present",
+    "score": 0.748,
+    "offset": [
+      0,
+      6
+    ]
+  },
+  {
+    "id": 23,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+    "status": "present",
+    "score": 0.778,
+    "offset": [
+      4,
+      4
+    ]
+  },
+  {
+    "id": 24,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+    "status": "present",
+    "score": 0.77,
+    "offset": [
+      2,
+      -8
+    ]
+  },
+  {
+    "id": 25,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+    "status": "present",
+    "score": 0.725,
+    "offset": [
+      8,
+      6
+    ]
+  },
+  {
+    "id": 26,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+    "status": "present",
+    "score": 0.772,
+    "offset": [
+      -8,
+      8
+    ]
+  },
+  {
+    "id": 27,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+    "status": "present",
+    "score": 0.825,
+    "offset": [
+      -2,
+      6
+    ]
+  },
+  {
+    "id": 28,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 29,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 30,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 31,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+    "status": "not_visible",
+    "score": null,
+    "offset": null
+  },
+  {
+    "id": 32,
+    "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+    "status": "present",
+    "score": 0.729,
+    "offset": [
+      -8,
+      -2
+    ]
+  }
+]

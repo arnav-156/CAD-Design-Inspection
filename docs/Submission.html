@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD vs Real Part Inspection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 24mm 22mm 22mm 22mm; }
+* { box-sizing: border-box; min-width: 0; }
+:root { --ink: #1a1a19; --soft: #5b5b57; --rule: #d8d8d4; }
+body { margin: 0; background: #fff; color: var(--ink); font: 11pt/1.7 "Hanken Grotesk", "Segoe UI", Arial, sans-serif; }
+.col { max-width: 148mm; }
+p { orphans: 3; widows: 3; }
+h1 { font-size: 27pt; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 10px; max-width: 140mm; }
+.lede { font-size: 12.5pt; line-height: 1.6; color: var(--soft); margin: 0 0 26px; max-width: 140mm; }
+h2 { break-after: avoid; font-size: 15pt; line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; margin: 40px 0 10px; }
+p { margin: 0 0 12px; }
+blockquote { margin: 22px 0 22px; padding: 0 0 0 0; font-size: 11.5pt; font-style: italic; color: var(--soft); max-width: 140mm; }
+blockquote span { display: block; font-style: normal; font-size: 9.5pt; margin-top: 4px; }
+figure { margin: 26px 0 30px; break-inside: avoid; }
+figcaption { font-size: 9.5pt; line-height: 1.55; color: var(--soft); margin-top: 8px; max-width: 148mm; }
+figcaption b { color: var(--ink); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; max-width: 148mm; margin: 14px 0 20px; font-size: 10pt; break-inside: avoid; }
+td { padding: 9px 12px 9px 0; border-top: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: 1px solid var(--rule); }
+td:first-child { width: 34%; font-weight: 600; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; }
+pre { font-family: Consolas, monospace; font-size: 9pt; line-height: 1.6; background: #f4f4f2; padding: 14px 16px; margin: 14px 0 20px; white-space: pre-wrap; max-width: 148mm; break-inside: avoid; }
+.formula { font-size: 13pt; font-weight: 500; margin: 6px 0 14px; }
+ol { margin: 6px 0 16px; padding-left: 20px; max-width: 148mm; }
+ol li { margin: 0 0 9px; padding-left: 4px; }
+.pb { break-before: page; }
+.end { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 9.5pt; color: var(--soft); max-width: 148mm; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+
+.part { font-size: 10pt; color: var(--soft); text-transform: none; margin: 0 0 6px; }
+.out h2 { margin-top: 0; }
+.out figure { margin: 14px 0 12px; }
+.out img { width: 100%; display: block; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; font-size: 9.5pt; line-height: 1.5; margin-top: 10px; }
+.lists h4 { font-size: 10pt; margin: 8px 0 3px; }
+.lists ul { list-style: none; margin: 0; padding: 0; }
+.lists .hid { grid-column: 1 / -1; color: var(--soft); font-size: 9pt; }
+.p { color: #1e8449; } .a { color: #c0392b; }
+.sc { color: var(--soft); font-variant-numeric: tabular-nums; }
+.verdict { font-weight: 600; }
+.cover { margin-top: 62mm; margin-bottom: 16mm; }
+.cover h1 { font-size: 24pt; max-width: none; white-space: nowrap; }
+.cover .lede { font-size: 13pt; margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+<h1>CAD vs Real - Part Presence Inspection</h1>
+<p class="lede">Problem Statement 1: output for every test image</p>
+</div>
+
+<table>
+<tr><td>BG_00.png</td><td>Nothing missing</td></tr>
+<tr><td>BG_00_TestImage.png</td><td>Top-right bolt and washer missing</td></tr>
+<tr><td>BG_00_TestImage2.png</td><td>Nothing missing (bolt moved, still present)</td></tr>
+<tr><td>BG_00_TestImage3.png</td><td>Top-left bolt head missing</td></tr>
+<tr><td>TestCase2/BG_00.png</td><td>Top two plate bolts missing</td></tr>
+</table>
+
+<section class="out pb">
+<p class="part">Output 1 of 5 · Test case 1</p>
+<h2>BG_00.png</h2>
+<p>The original photo of the assembled box. Every visible part should be found.</p>
+<figure><img src="img/data_BG_00.jpg"><figcaption>CAD render on the left, real photo on the right. Green outline: present. Red fill: missing in the real photo.</figcaption></figure>
+<p class="verdict">All 14 visible parts present, none missing. Correct.</p>
+<div class="lists">
+<div><h4 class="p">Present (14)</h4><ul><li><span class="">box</span> <span class="sc">1.00</span></li><li><span class="">large_washer_5</span> <span class="sc">0.80</span></li><li><span class="">large_washer_4</span> <span class="sc">0.75</span></li><li><span class="">large_washer_3</span> <span class="sc">0.79</span></li><li><span class="">large_washer_2</span> <span class="sc">0.84</span></li><li><span class="">large_washer_1</span> <span class="sc">0.83</span></li><li><span class="">M8_nuts_3</span> <span class="sc">0.73</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.019</span> <span class="sc">0.75</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.020</span> <span class="sc">0.78</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.021</span> <span class="sc">0.77</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.017</span> <span class="sc">0.72</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.018</span> <span class="sc">0.77</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.003</span> <span class="sc">0.82</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.028</span> <span class="sc">0.73</span></li></ul></div>
+<div><h4 class="a">Missing in real photo (0)</h4><ul><li>none</li></ul></div>
+<div class="hid"><b>Not visible from this camera angle (18), so not judged:</b> side_cover, slanted_plate, small_washer_2, small_washer_1, M10_nuts_5, M10_nuts_4, M10_nuts_3, M10_nuts_2, M10_nuts_1, M8_nuts_6, M8_nuts_5, M8_nuts_4, M8_nuts_1, M8_nuts_2, hex nut style 1 gradeab_iso-7_BRep_1.004, hex nut style 1 gradeab_iso-7_BRep_1.001, hex nut style 1 gradeab_iso-7_BRep_1.002, hex nut style 1 gradeab_iso-7_BRep_1.027</div>
+</div>
+</section>
+<section class="out pb">
+<p class="part">Output 2 of 5 · Test case 1</p>
+<h2>BG_00_TestImage.png</h2>
+<p>The top-right bolt and its washer were painted out of the photo.</p>
+<figure><img src="img/data_BG_00_TestImage.jpg"><figcaption>CAD render on the left, real photo on the right. Green outline: present. Red fill: missing in the real photo.</figcaption></figure>
+<p class="verdict">Both flagged missing, with scores of 0.00 and 0.02. Correct.</p>
+<div class="lists">
+<div><h4 class="p">Present (12)</h4><ul><li><span class="">box</span> <span class="sc">1.00</span></li><li><span class="">large_washer_5</span> <span class="sc">0.80</span></li><li><span class="">large_washer_4</span> <span class="sc">0.75</span></li><li><span class="">large_washer_3</span> <span class="sc">0.79</span></li><li><span class="">large_washer_2</span> <span class="sc">0.84</span></li><li><span class="">M8_nuts_3</span> <span class="sc">0.73</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.019</span> <span class="sc">0.75</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.020</span> <span class="sc">0.78</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.017</span> <span class="sc">0.72</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.018</span> <span class="sc">0.77</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.003</span> <span class="sc">0.82</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.028</span> <span class="sc">0.73</span></li></ul></div>
+<div><h4 class="a">Missing in real photo (2)</h4><ul><li><span class="a">large_washer_1</span> <span class="sc">0.02</span></li><li><span class="a">hex nut style 1 gradeab_iso-7_BRep_1.021</span> <span class="sc">0.00</span></li></ul></div>
+<div class="hid"><b>Not visible from this camera angle (18), so not judged:</b> side_cover, slanted_plate, small_washer_2, small_washer_1, M10_nuts_5, M10_nuts_4, M10_nuts_3, M10_nuts_2, M10_nuts_1, M8_nuts_6, M8_nuts_5, M8_nuts_4, M8_nuts_1, M8_nuts_2, hex nut style 1 gradeab_iso-7_BRep_1.004, hex nut style 1 gradeab_iso-7_BRep_1.001, hex nut style 1 gradeab_iso-7_BRep_1.002, hex nut style 1 gradeab_iso-7_BRep_1.027</div>
+</div>
+</section>
+<section class="out pb">
+<p class="part">Output 3 of 5 · Test case 1</p>
+<h2>BG_00_TestImage2.png</h2>
+<p>The top-right bolt was moved slightly, but it is still there.</p>
+<figure><img src="img/data_BG_00_TestImage2.jpg"><figcaption>CAD render on the left, real photo on the right. Green outline: present. Red fill: missing in the real photo.</figcaption></figure>
+<p class="verdict">Everything present. Whether it is in the right place is a Problem 2 question. Correct.</p>
+<div class="lists">
+<div><h4 class="p">Present (14)</h4><ul><li><span class="">box</span> <span class="sc">1.00</span></li><li><span class="">large_washer_5</span> <span class="sc">0.80</span></li><li><span class="">large_washer_4</span> <span class="sc">0.75</span></li><li><span class="">large_washer_3</span> <span class="sc">0.79</span></li><li><span class="">large_washer_2</span> <span class="sc">0.84</span></li><li><span class="">large_washer_1</span> <span class="sc">0.75</span></li><li><span class="">M8_nuts_3</span> <span class="sc">0.73</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.019</span> <span class="sc">0.75</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.020</span> <span class="sc">0.78</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.021</span> <span class="sc">0.79</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.017</span> <span class="sc">0.72</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.018</span> <span class="sc">0.77</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.003</span> <span class="sc">0.82</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.028</span> <span class="sc">0.73</span></li></ul></div>
+<div><h4 class="a">Missing in real photo (0)</h4><ul><li>none</li></ul></div>
+<div class="hid"><b>Not visible from this camera angle (18), so not judged:</b> side_cover, slanted_plate, small_washer_2, small_washer_1, M10_nuts_5, M10_nuts_4, M10_nuts_3, M10_nuts_2, M10_nuts_1, M8_nuts_6, M8_nuts_5, M8_nuts_4, M8_nuts_1, M8_nuts_2, hex nut style 1 gradeab_iso-7_BRep_1.004, hex nut style 1 gradeab_iso-7_BRep_1.001, hex nut style 1 gradeab_iso-7_BRep_1.002, hex nut style 1 gradeab_iso-7_BRep_1.027</div>
+</div>
+</section>
+<section class="out pb">
+<p class="part">Output 4 of 5 · Test case 1</p>
+<h2>BG_00_TestImage3.png</h2>
+<p>The top-left bolt head was scribbled out. Its washer is still visible.</p>
+<figure><img src="img/data_BG_00_TestImage3.jpg"><figcaption>CAD render on the left, real photo on the right. Green outline: present. Red fill: missing in the real photo.</figcaption></figure>
+<p class="verdict">The bolt head is flagged missing (score 0.54) and the washer is kept. Correct.</p>
+<div class="lists">
+<div><h4 class="p">Present (13)</h4><ul><li><span class="">box</span> <span class="sc">1.00</span></li><li><span class="">large_washer_5</span> <span class="sc">0.80</span></li><li><span class="">large_washer_4</span> <span class="sc">0.71</span></li><li><span class="">large_washer_3</span> <span class="sc">0.79</span></li><li><span class="">large_washer_2</span> <span class="sc">0.84</span></li><li><span class="">large_washer_1</span> <span class="sc">0.83</span></li><li><span class="">M8_nuts_3</span> <span class="sc">0.73</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.019</span> <span class="sc">0.75</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.020</span> <span class="sc">0.78</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.021</span> <span class="sc">0.77</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.018</span> <span class="sc">0.77</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.003</span> <span class="sc">0.82</span></li><li><span class="">hex nut style 1 gradeab_iso-7_BRep_1.028</span> <span class="sc">0.73</span></li></ul></div>
+<div><h4 class="a">Missing in real photo (1)</h4><ul><li><span class="a">hex nut style 1 gradeab_iso-7_BRep_1.017</span> <span class="sc">0.54</span></li></ul></div>
+<div class="hid"><b>Not visible from this camera angle (18), so not judged:</b> side_cover, slanted_plate, small_washer_2, small_washer_1, M10_nuts_5, M10_nuts_4, M10_nuts_3, M10_nuts_2, M10_nuts_1, M8_nuts_6, M8_nuts_5, M8_nuts_4, M8_nuts_1, M8_nuts_2, hex nut style 1 gradeab_iso-7_BRep_1.004, hex nut style 1 gradeab_iso-7_BRep_1.001, hex nut style 1 gradeab_iso-7_BRep_1.002, hex nut style 1 gradeab_iso-7_BRep_1.027</div>
+</div>
+</section>
+<section class="out pb">
+<p class="part">Output 5 of 5 · Test case 2</p>
+<h2>TestCase2/BG_00.png</h2>
+<p>A different box, photographed from the side. The top two bolts on the plate are missing and the empty holes show.</p>
+<figure><img src="img/TestCase2_BG_00.jpg"><figcaption>CAD render on the left, real photo on the right. Green outline: present. Red fill: missing in the real photo.</figcaption></figure>
+<p class="verdict">Both flagged missing (scores 0.44 and 0.51); the other 6 visible parts are present. Correct.</p>
+<div class="lists">
+<div><h4 class="p">Present (6)</h4><ul><li><span class="">Side cover-1</span> <span class="sc">0.80</span></li><li><span class="">Bolts_M10_5</span> <span class="sc">0.75</span></li><li><span class="">Bolts_M10_1</span> <span class="sc">0.81</span></li><li><span class="">Bolts_M8_4</span> <span class="sc">0.81</span></li><li><span class="">Bolts_M8_3</span> <span class="sc">0.81</span></li><li><span class="">Box</span> <span class="sc">1.00</span></li></ul></div>
+<div><h4 class="a">Missing in real photo (2)</h4><ul><li><span class="a">Bolts_M8_2</span> <span class="sc">0.51</span></li><li><span class="a">Bolts_M8_1</span> <span class="sc">0.44</span></li></ul></div>
+<div class="hid"><b>Not visible from this camera angle (24), so not judged:</b> Side cover 2, Large_washer-2, Large_washer-3, Large_washer-4, Large_washer-5, Large_washer-1, Small_Washer_2, Small_Washer_1, Nuts_M10_5, Nuts_M10_4, Nuts_M10_3, Nuts_M10_2, Nuts_M10_1, Bolts_M10_4, Bolts_M10_3, Bolts_M10_2, Nuts_M8_6, Nuts_M8_5, Nuts_M8_4, Nuts_M8_3, Nuts_M8_2, Nuts_M8_1, Bolts_M8_6, Bolts_M8_5</div>
+</div>
+</section>
+
+
+<p class="part pb" style="margin-top:0">Part 2</p>
+<h1>Checking that parts sit in the right place, at the right size</h1>
+<p class="lede">An architecture for Problem Statement 2, building on the presence checker from Problem Statement 1.</p>
+
+<blockquote>"Devise a high level architecture in case we also want to know if the parts present are at the correct location or correct dimensions compared to the CAD image."<span>The question, as set in the assignment.</span></blockquote>
+
+<div class="col">
+<p><b>The short answer.</b> Treat the CAD model as the ruler. Calibrate the camera, line the CAD model up with the photo, and render what each part should look like from that exact viewpoint. Then, for every part the presence check says is there, find where it really is, measure the difference in millimetres, and compare it with the part's tolerance.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 350" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4b63"/></marker>
+  </defs>
+  <!-- inputs -->
+  <rect x="10" y="20" width="135" height="58" rx="8" fill="#fff3d6" stroke="#d99a00"/>
+  <text x="77" y="43" text-anchor="middle" font-size="12" font-weight="700">CAD model</text>
+  <text x="77" y="61" text-anchor="middle" font-size="10">part tree, geometry,</text>
+  <text x="77" y="73" text-anchor="middle" font-size="10">tolerances (GD&amp;T)</text>
+  <rect x="10" y="120" width="135" height="58" rx="8" fill="#fff3d6" stroke="#d99a00"/>
+  <text x="77" y="143" text-anchor="middle" font-size="12" font-weight="700">Real image(s)</text>
+  <text x="77" y="161" text-anchor="middle" font-size="10">from calibrated</text>
+  <text x="77" y="173" text-anchor="middle" font-size="10">camera(s)</text>
+  <!-- row 1 -->
+  <rect x="185" y="120" width="130" height="58" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="250" y="140" text-anchor="middle" font-size="11" font-weight="700">A. Calibration</text>
+  <text x="250" y="157" text-anchor="middle" font-size="9.5">intrinsics, distortion,</text>
+  <text x="250" y="169" text-anchor="middle" font-size="9.5">mm per pixel</text>
+  <rect x="355" y="70" width="130" height="58" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="420" y="90" text-anchor="middle" font-size="11" font-weight="700">B. Global pose</text>
+  <text x="420" y="107" text-anchor="middle" font-size="9.5">6-DoF pose of the whole</text>
+  <text x="420" y="119" text-anchor="middle" font-size="9.5">assembly vs camera</text>
+  <rect x="525" y="70" width="130" height="58" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="590" y="90" text-anchor="middle" font-size="11" font-weight="700">C. Expected view</text>
+  <text x="590" y="107" text-anchor="middle" font-size="9.5">render mask, depth,</text>
+  <text x="590" y="119" text-anchor="middle" font-size="9.5">key points per part</text>
+  <!-- row 2 -->
+  <rect x="525" y="200" width="130" height="58" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="590" y="220" text-anchor="middle" font-size="11" font-weight="700">D. Presence (PS1)</text>
+  <text x="590" y="237" text-anchor="middle" font-size="9.5">present / absent /</text>
+  <text x="590" y="249" text-anchor="middle" font-size="9.5">not visible</text>
+  <rect x="355" y="200" width="130" height="58" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="420" y="220" text-anchor="middle" font-size="11" font-weight="700">E. Part localisation</text>
+  <text x="420" y="237" text-anchor="middle" font-size="9.5">where the part really is:</text>
+  <text x="420" y="249" text-anchor="middle" font-size="9.5">observed outline / pose</text>
+  <rect x="185" y="200" width="130" height="58" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="250" y="220" text-anchor="middle" font-size="11" font-weight="700">F. Measurement</text>
+  <text x="250" y="237" text-anchor="middle" font-size="9.5">Δposition, Δsize,</text>
+  <text x="250" y="249" text-anchor="middle" font-size="9.5">Δangle in mm / deg</text>
+  <rect x="185" y="285" width="130" height="50" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="250" y="306" text-anchor="middle" font-size="11" font-weight="700">G. Tolerance check</text>
+  <text x="250" y="322" text-anchor="middle" font-size="9.5">vs CAD tolerances</text>
+  <rect x="380" y="285" width="365" height="50" rx="8" fill="#e6f5ea" stroke="#1e8449"/>
+  <text x="562" y="306" text-anchor="middle" font-size="11.5" font-weight="700">Report per part</text>
+  <text x="562" y="322" text-anchor="middle" font-size="10">OK · MISSING · MISPLACED (Δ mm) · WRONG SIZE (Δ mm) · NOT VISIBLE</text>
+  <!-- arrows -->
+  <path d="M145,149 L183,149" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M315,140 L353,110" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M145,49 L340,49 L400,68" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M145,49 L560,49 L575,68" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M485,99 L523,99" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M590,128 L590,198" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M525,229 L487,229" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <text x="506" y="222" text-anchor="middle" font-size="8.5" fill="#3b4b63">present</text>
+  <path d="M355,229 L317,229" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M250,258 L250,283" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M315,310 L378,310" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <path d="M655,229 L700,229 L700,283" stroke="#3b4b63" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+  <text x="706" y="255" font-size="8.5" fill="#3b4b63">absent /</text>
+  <text x="706" y="266" font-size="8.5" fill="#3b4b63">not visible</text>
+  <path d="M145,149 L170,149 L170,270 L470,270 L470,260" stroke="#9aa8bb" stroke-width="1.3" stroke-dasharray="4 3" fill="none" marker-end="url(#ar)"/>
+  <text x="300" y="282" font-size="8.5" fill="#6b7a90" text-anchor="middle"></text>
+  <text x="330" y="266" font-size="8.5" fill="#6b7a90">image pixels</text>
+  <!-- legend -->
+  <text x="10" y="345" font-size="9" fill="#6b7a90">Yellow = inputs · Blue = processing stages · Green = output. Stage D is the working PS1 code.</text>
+</svg>
+<figcaption><b>Figure 1. The whole pipeline.</b> The top half works out where every part should be. Stage D is the presence check I already built for Problem 1; it passes only present parts on. The bottom half measures those parts and judges them.</figcaption>
+</figure>
+
+<h2 class="pb">Presence was a yes or no. Position and size need a ruler.</h2>
+<div class="col">
+<p>For Problem 1 it was enough to know roughly where a bolt should be and ask whether anything bolt-shaped was there. Being a few pixels off didn't matter.</p>
+<p>Location and size are different. "Is this bolt 3 mm too far left?" only has an answer if three things are true.</p>
+<ol>
+<li>We know the camera well enough to turn pixels into millimetres.</li>
+<li>We know exactly where the CAD model sits in the photo, so "where it should be" is precise.</li>
+<li>We can find where the real part is, not just whether it exists.</li>
+</ol>
+<p>Each of these maps to a stage in the pipeline. The table below is the plain-language version of Figure 1.</p>
+</div>
+
+<table>
+<tr><td>A. Calibrate the camera</td><td>Done once per camera with a printed checkerboard. Gives focal length and lens distortion.</td></tr>
+<tr><td>B. Find the assembly's pose</td><td>Work out how the whole box is positioned and rotated relative to the camera.</td></tr>
+<tr><td>C. Render the expected view</td><td>Draw the CAD from that viewpoint: a mask, a depth map and key points for every part. This is how the provided mask images are made.</td></tr>
+<tr><td>D. Check presence</td><td>The Problem 1 code. Missing and hidden parts stop here.</td></tr>
+<tr><td>E. Locate each part</td><td>Search near the expected spot for the real outline of the part.</td></tr>
+<tr><td>F. Measure</td><td>Convert the difference in position, size and angle into millimetres and degrees.</td></tr>
+<tr><td>G. Judge</td><td>Compare against the tolerance for that part and give it a status.</td></tr>
+</table>
+
+<h2>Lining the CAD up with the photo is most of the battle</h2>
+<div class="col">
+<p>In the sample data the alignment comes for free: the mask already sits on top of the photo. On a real line it has to be computed every time, and how well it is computed decides the smallest error we can ever detect.</p>
+<p>The one rule I'd hold to is to <b>align using only the big, stiff structure</b>: the box walls, its edges and corners. If the small parts helped with alignment, a misplaced bolt would drag the model towards itself and hide its own mistake.</p>
+<p>After that global fit, each part gets a small local search of its own. Whatever correction that search needs is, by definition, the part's placement error.</p>
+<p>For the pose itself, a classical edge-based fit against the CAD silhouette is a good start. A learned pose model, or a couple of printed markers on the fixture, would make it faster and more robust later.</p>
+</div>
+
+<h2>Finding the part, then measuring it</h2>
+<div class="col">
+<p>Stage C tells us the outline each part should have. Stage E looks for the outline it actually has, nearby. For simple parts the shape does most of the work: washers are circles, nuts and bolt heads are hexagons, plates are rectangles. Fit that shape to the edges in the photo and we have a centre, a size and an angle.</p>
+<p>For awkward parts, a segmentation model trained on CAD renders can hand back the real mask instead. Either way, the comparison is the same.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 270" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="dm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#23466e"/></marker>
+  </defs>
+  <!-- panel 1 location -->
+  <rect x="10" y="10" width="360" height="230" rx="10" fill="#f6f8fb" stroke="#ccd6e3"/>
+  <text x="190" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">Location check</text>
+  <polygon points="150,85 190,62 230,85 230,131 190,154 150,131" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <circle cx="190" cy="108" r="3.5" fill="#1e8449"/>
+  <polygon points="190,117 230,94 270,117 270,163 230,186 190,163" fill="#d6dde8" fill-opacity="0.7" stroke="#2f4a6b" stroke-width="2.5"/>
+  <circle cx="230" cy="140" r="3.5" fill="#2f4a6b"/>
+  <line x1="190" y1="108" x2="226" y2="137" stroke="#c0392b" stroke-width="2.2" marker-end="url(#ar2)"/>
+  <text x="222" y="117" font-size="11" fill="#c0392b" font-weight="700">Δ</text>
+  <line x1="190" y1="200" x2="230" y2="200" stroke="#555" stroke-width="1"/><text x="236" y="204" font-size="10">Δx</text>
+  <line x1="290" y1="108" x2="290" y2="140" stroke="#555" stroke-width="1"/><text x="296" y="128" font-size="10">Δy</text>
+  <line x1="190" y1="108" x2="290" y2="108" stroke="#aaa" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="230" y1="140" x2="290" y2="140" stroke="#aaa" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="190" y1="108" x2="190" y2="200" stroke="#aaa" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="230" y1="140" x2="230" y2="200" stroke="#aaa" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="30" y1="222" x2="56" y2="222" stroke="#1e8449" stroke-width="2.5" stroke-dasharray="7 4"/><text x="62" y="226" font-size="10">expected (CAD)</text>
+  <rect x="160" y="215" width="24" height="12" fill="#d6dde8" stroke="#2f4a6b" stroke-width="2"/><text x="190" y="226" font-size="10">observed (real)</text>
+  <text x="290" y="226" font-size="10" fill="#c0392b">→ error vector</text>
+  <!-- panel 2 dimension -->
+  <rect x="390" y="10" width="360" height="230" rx="10" fill="#f6f8fb" stroke="#ccd6e3"/>
+  <text x="570" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a">Dimension check</text>
+  <circle cx="500" cy="120" r="52" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <circle cx="500" cy="120" r="40" fill="#d6dde8" fill-opacity="0.7" stroke="#2f4a6b" stroke-width="2.5"/>
+  <line x1="448" y1="190" x2="552" y2="190" stroke="#1e8449" stroke-width="1.5" marker-start="url(#dm)" marker-end="url(#dm)"/>
+  <text x="500" y="207" text-anchor="middle" font-size="10" fill="#1e8449">CAD Ø = 20 mm</text>
+  <line x1="460" y1="120" x2="540" y2="120" stroke="#23466e" stroke-width="1.5" marker-start="url(#dm)" marker-end="url(#dm)"/>
+  <text x="500" y="114" text-anchor="middle" font-size="10" fill="#23466e">16 mm</text>
+  <polygon points="620,88 660,65 700,88 700,134 660,157 620,134" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <polygon points="630,94 660,77 690,94 690,128 660,145 630,128" fill="#d6dde8" fill-opacity="0.7" stroke="#2f4a6b" stroke-width="2.5"/>
+  <text x="660" y="180" text-anchor="middle" font-size="10">hex across-flats:</text>
+  <text x="660" y="194" text-anchor="middle" font-size="10">CAD 17 mm vs real 13 mm</text>
+  <text x="570" y="228" text-anchor="middle" font-size="10.5" fill="#c0392b" font-weight="600">→ WRONG SIZE (e.g. M8 fitted where M10 required)</text>
+</svg>
+<figcaption><b>Figure 2. What gets compared.</b> Left: the expected outline from the CAD (dashed) against the real one (filled). The centre-to-centre arrow is the position error. Right: the same idea for size. A washer 4 mm too small, or a 13 mm hex where a 17 mm one belongs, means the wrong part was fitted. The numbers are only for illustration.</figcaption>
+</figure>
+
+<div class="col">
+<p>Those differences come out in pixels. To turn them into millimetres we need the part's distance from the camera, Z, which the render from stage C gives us, and the focal length f from calibration.</p>
+<p class="formula">Δmm = Δpixels × Z / f</p>
+<p>Sizes convert the same way, so perspective takes care of itself: a part further back looks smaller, but its Z is larger too.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4b63"/></marker></defs>
+  <rect x="30" y="65" width="44" height="40" rx="5" fill="#3b4b63"/>
+  <polygon points="74,72 96,62 96,108 74,98" fill="#3b4b63"/>
+  <text x="52" y="125" text-anchor="middle" font-size="10">camera</text>
+  <line x1="150" y1="40" x2="150" y2="130" stroke="#3b6ea5" stroke-width="2"/>
+  <text x="150" y="146" text-anchor="middle" font-size="10" fill="#3b6ea5">image plane</text>
+  <line x1="96" y1="85" x2="560" y2="85" stroke="#9aa8bb" stroke-dasharray="4 3"/>
+  <line x1="96" y1="85" x2="560" y2="30" stroke="#3b4b63" stroke-width="1"/>
+  <line x1="150" y1="85" x2="150" y2="78.6" stroke="#c0392b" stroke-width="4"/>
+  <text x="158" y="72" font-size="10" fill="#c0392b">Δpx</text>
+  <line x1="560" y1="30" x2="560" y2="85" stroke="#c0392b" stroke-width="4"/>
+  <text x="568" y="60" font-size="10" fill="#c0392b">Δmm</text>
+  <rect x="540" y="22" width="40" height="72" fill="none" stroke="#1e8449" stroke-dasharray="5 3"/>
+  <text x="560" y="110" text-anchor="middle" font-size="10">part</text>
+  <line x1="96" y1="152" x2="148" y2="152" stroke="#3b4b63" marker-end="url(#ar3)"/><text x="122" y="168" text-anchor="middle" font-size="10">f (px)</text>
+  <line x1="96" y1="160" x2="558" y2="160" stroke="#3b4b63" marker-end="url(#ar3)" opacity="0.5"/><text x="330" y="172" text-anchor="middle" font-size="10">Z (mm, from pose / depth render)</text>
+  <rect x="600" y="45" width="150" height="70" rx="8" fill="#e3edf8" stroke="#3b6ea5"/>
+  <text x="675" y="74" text-anchor="middle" font-size="13" font-weight="700">Δmm = Δpx · Z / f</text>
+  <text x="675" y="96" text-anchor="middle" font-size="9.5">same rule for sizes</text>
+</svg>
+<figcaption><b>Figure 3. Pixels to millimetres.</b> The pinhole camera model. Without calibration and pose we can only say "12 pixels off"; with them we can say "3 mm off", which is what a tolerance is written in.</figcaption>
+</figure>
+
+<h2>Every part ends with one clear status</h2>
+<div class="col">
+<p>The decision is deliberately boring. Each part is checked in a fixed order, and the first thing that fails decides its label.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4b63"/></marker></defs>
+  <rect x="10" y="20" width="90" height="40" rx="20" fill="#fff3d6" stroke="#d99a00"/><text x="55" y="45" text-anchor="middle" font-size="11" font-weight="700">Part i</text>
+  <polygon points="190,10 250,40 190,70 130,40" fill="#e3edf8" stroke="#3b6ea5"/><text x="190" y="38" text-anchor="middle" font-size="10">Visible in</text><text x="190" y="50" text-anchor="middle" font-size="10">this view?</text>
+  <polygon points="340,10 400,40 340,70 280,40" fill="#e3edf8" stroke="#3b6ea5"/><text x="340" y="38" text-anchor="middle" font-size="10">Present?</text><text x="340" y="50" text-anchor="middle" font-size="9">(PS1)</text>
+  <polygon points="495,10 560,40 495,70 430,40" fill="#e3edf8" stroke="#3b6ea5"/><text x="495" y="36" text-anchor="middle" font-size="10">|Δposition|</text><text x="495" y="49" text-anchor="middle" font-size="10">≤ tol?</text>
+  <polygon points="650,10 715,40 650,70 585,40" fill="#e3edf8" stroke="#3b6ea5"/><text x="650" y="36" text-anchor="middle" font-size="10">|Δsize|</text><text x="650" y="49" text-anchor="middle" font-size="10">≤ tol?</text>
+  <line x1="100" y1="40" x2="128" y2="40" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/>
+  <line x1="250" y1="40" x2="278" y2="40" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="264" y="33" text-anchor="middle" font-size="9">yes</text>
+  <line x1="400" y1="40" x2="428" y2="40" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="414" y="33" text-anchor="middle" font-size="9">yes</text>
+  <line x1="560" y1="40" x2="583" y2="40" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="572" y="33" text-anchor="middle" font-size="9">yes</text>
+  <line x1="190" y1="70" x2="190" y2="128" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="197" y="100" font-size="9">no</text>
+  <line x1="340" y1="70" x2="340" y2="128" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="347" y="100" font-size="9">no</text>
+  <line x1="495" y1="70" x2="495" y2="128" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="502" y="100" font-size="9">no</text>
+  <line x1="650" y1="70" x2="650" y2="128" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="657" y="100" font-size="9">no</text>
+  <line x1="715" y1="40" x2="745" y2="40" stroke="#3b4b63" stroke-width="1.6"/><line x1="745" y1="40" x2="745" y2="198" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar4)"/><text x="736" y="33" font-size="9">yes</text>
+  <rect x="135" y="130" width="110" height="44" rx="8" fill="#eef0f3" stroke="#8a96a8"/><text x="190" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5a6577">NOT VISIBLE</text><text x="190" y="165" text-anchor="middle" font-size="9">needs another view</text>
+  <rect x="285" y="130" width="110" height="44" rx="8" fill="#fbe6e4" stroke="#c0392b"/><text x="340" y="157" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c0392b">MISSING</text>
+  <rect x="440" y="130" width="110" height="44" rx="8" fill="#fdf1dc" stroke="#b9770e"/><text x="495" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b9770e">MISPLACED</text><text x="495" y="165" text-anchor="middle" font-size="9">report Δx, Δy, Δθ</text>
+  <rect x="595" y="130" width="110" height="44" rx="8" fill="#fdf1dc" stroke="#b9770e"/><text x="650" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b9770e">WRONG SIZE</text><text x="650" y="165" text-anchor="middle" font-size="9">report Δ mm</text>
+  <rect x="690" y="200" width="65" height="36" rx="8" fill="#e6f5ea" stroke="#1e8449"/><text x="722" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#1e8449">OK</text>
+  <text x="10" y="215" font-size="9.5" fill="#4a5568">Location and size are checked independently in practice: one part can be both MISPLACED and WRONG SIZE.</text>
+  <text x="10" y="230" font-size="9.5" fill="#4a5568">Each check also reports a confidence; a low-confidence result goes to manual review instead of being auto-rejected.</text>
+</svg>
+<figcaption><b>Figure 4. The decision for one part.</b> Tolerances come from the CAD (GD&amp;T) or from a simple table per part. In practice I'd check position and size separately and report both, since a part can be wrong in both ways at once. Anything the system isn't confident about should go to a person rather than be rejected automatically.</figcaption>
+</figure>
+
+<h2>The sample data already shows the hard part</h2>
+<div class="col">
+<p>Test image 2 is a Problem 2 case in disguise: the top-right bolt and washer are there but were moved. My Problem 1 checker rightly calls them present. Here is the CAD outline drawn over the real photo, next to the untouched original.</p>
+</div>
+
+<figure>
+<img src="img/ps2_example.jpg" style="width:100%; max-width:100%; display:block">
+<figcaption><b>Figure 5. CAD outline (green) on the real photo.</b> Left: the original, correctly assembled box. Right: test image 2, where the bolt was moved.</figcaption>
+</figure>
+
+<div class="col">
+<p>What surprised me is the left-hand picture. Even on the <i>correct</i> box, the CAD outline doesn't sit exactly on the washer. The alignment that came with the data has a small error of its own.</p>
+<p>That matters a lot for Problem 2. A location check has to tell a genuinely misplaced part apart from a slightly imperfect alignment. That's why the pipeline estimates the pose itself, refines it on the large structure, and only flags parts whose leftover offset is bigger than that alignment noise.</p>
+</div>
+
+<h2>The CAD model can generate its own training data</h2>
+<div class="col">
+<p>If we use learned models for pose or segmentation, they need labelled examples, and photographing every possible defect is slow. The CAD model sidesteps most of that. Every render comes with a perfect mask, pose and size. We can also remove, shift or swap parts in the render to make labelled defects that never had to exist physically.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 120" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b4b63"/></marker></defs>
+  <rect x="10" y="30" width="125" height="56" rx="8" fill="#fff3d6" stroke="#d99a00"/><text x="72" y="54" text-anchor="middle" font-size="11" font-weight="700">CAD model</text><text x="72" y="71" text-anchor="middle" font-size="9.5">+ defect variants</text>
+  <rect x="165" y="30" width="140" height="56" rx="8" fill="#e3edf8" stroke="#3b6ea5"/><text x="235" y="50" text-anchor="middle" font-size="11" font-weight="700">Synthetic renders</text><text x="235" y="66" text-anchor="middle" font-size="9">random pose, light, material,</text><text x="235" y="78" text-anchor="middle" font-size="9">background; auto labels</text>
+  <rect x="335" y="30" width="125" height="56" rx="8" fill="#e3edf8" stroke="#3b6ea5"/><text x="397" y="54" text-anchor="middle" font-size="11" font-weight="700">Train models</text><text x="397" y="71" text-anchor="middle" font-size="9">pose, segmentation</text>
+  <rect x="490" y="30" width="125" height="56" rx="8" fill="#e3edf8" stroke="#3b6ea5"/><text x="552" y="54" text-anchor="middle" font-size="11" font-weight="700">Fine-tune on real</text><text x="552" y="71" text-anchor="middle" font-size="9">few labelled photos</text>
+  <rect x="645" y="30" width="105" height="56" rx="8" fill="#e6f5ea" stroke="#1e8449"/><text x="697" y="54" text-anchor="middle" font-size="11" font-weight="700">Deploy</text><text x="697" y="71" text-anchor="middle" font-size="9">inspection line</text>
+  <line x1="135" y1="58" x2="163" y2="58" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar5)"/>
+  <line x1="305" y1="58" x2="333" y2="58" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar5)"/>
+  <line x1="460" y1="58" x2="488" y2="58" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar5)"/>
+  <line x1="615" y1="58" x2="643" y2="58" stroke="#3b4b63" stroke-width="1.6" marker-end="url(#ar5)"/>
+  <path d="M697,86 L697,108 L552,108 L552,88" stroke="#9aa8bb" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#ar5)"/>
+  <text x="625" y="104" text-anchor="middle" font-size="9" fill="#6b7a90">hard cases fed back</text>
+</svg>
+<figcaption><b>Figure 6. Where the training data comes from.</b> Mostly synthetic, topped up with a small set of real photos. Cases the system gets wrong on the line are fed back in.</figcaption>
+</figure>
+
+<div class="col">
+<p>The catch is that renders don't look like photos. In this dataset the CAD bolts are yellow and the real ones are grey. Randomising colours, textures and lighting in the renders, then fine-tuning on a few dozen real photos, closes most of that gap. The Problem 1 checker can pre-label those photos, so a person only fixes its mistakes.</p>
+</div>
+
+<h2>What comes out</h2>
+<div class="col">
+<p>For each part, a small record a line controller or a database can use, plus the same kind of overlay picture as in Problem 1, with the expected outline, the observed outline and an arrow between them.</p>
+</div>
+<pre>{ "id": 24, "name": "hex nut .021", "status": "MISPLACED",
+  "dx_mm": -3.9, "dy_mm": 4.2, "angle_deg": 1.5,
+  "size_ratio": 1.01, "confidence": 0.93 }        (made-up values)</pre>
+
+
+</body>
+</html>
